@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slides</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; color: #fff; font-family: Helvetica, Arial, sans-serif; }
+  .slide {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 4rem;
+  }
+  .slide.active { display: flex; }
+  .slide h1 { font-size: 3rem; font-weight: 300; margin-bottom: 1rem; }
+  .slide p { font-size: 1.5rem; font-weight: 300; opacity: 0.7; }
+  .slide img { max-width: 60%; max-height: 50vh; object-fit: contain; margin-bottom: 2rem; border-radius: 4px; }
+  .slide ol { list-style: none; counter-reset: item; text-align: left; }
+  .slide ol li { font-size: 1.8rem; font-weight: 300; margin: 0.8rem 0; counter-increment: item; }
+  .slide ol li::before { content: counter(item) ". "; opacity: 0.4; }
+  .slide .example { text-align: left; font-size: 1.6rem; font-weight: 300; margin: 1.5rem 0; }
+  .slide .example strong { color: #ff3333; font-weight: 700; }
+  .rows { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; text-align: left; width: 100%; max-width: 800px; }
+  .rows .row { display: flex; gap: 2rem; align-items: baseline; }
+  .rows .row h2 { font-size: 1.2rem; font-weight: 600; opacity: 0.4; white-space: nowrap; min-width: 16rem; text-align: right; }
+  .rows .row p { font-size: 1.3rem; font-weight: 300; line-height: 1.5; opacity: 0.8; }
+  .slide .subtitle { font-size: 1.3rem; font-weight: 300; opacity: 0.5; margin-bottom: 2rem; }
+  table.compare { border-collapse: collapse; text-align: left; margin-top: 1rem; max-width: 900px; }
+  table.compare th { font-size: 1rem; font-weight: 400; opacity: 0.4; padding: 0.8rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  table.compare td { font-size: 1.15rem; font-weight: 300; padding: 1.2rem 1.5rem; vertical-align: top; line-height: 1.5; }
+  table.compare tr + tr td { border-top: 1px solid rgba(255,255,255,0.08); }
+  table.compare td:first-child { font-weight: 600; white-space: nowrap; }
+  table.compare .cot-step { border-bottom: 2px solid #ff3333; }
+  .slide .quote { font-size: 1.2rem; font-weight: 300; font-style: italic; opacity: 0.5; margin-top: 2rem; max-width: 700px; text-align: center; line-height: 1.6; }
+  .boxes { display: flex; gap: 3rem; margin-top: 2rem; }
+  .box { border: 1px dashed rgba(255,255,255,0.3); border-radius: 8px; padding: 2rem; flex: 1; text-align: left; }
+  .box .label { font-size: 0.9rem; opacity: 0.3; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .box .prompt { font-size: 1.1rem; font-weight: 300; opacity: 0.7; margin-bottom: 1.2rem; }
+  .box .output { font-size: 1.1rem; font-weight: 600; color: #ff3333; margin-bottom: 0.6rem; }
+  .box .note { font-size: 0.95rem; font-weight: 300; opacity: 0.4; font-style: italic; }
+  .box code { font-family: monospace; font-size: 1rem; color: #888; display: block; margin-bottom: 0.8rem; }
+  .box .result { font-size: 1.1rem; color: #6aacff; font-weight: 500; }
+  .loop { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; text-align: left; max-width: 750px; }
+  .loop .step { display: flex; align-items: baseline; gap: 1.2rem; font-size: 1.3rem; font-weight: 300; line-height: 1.5; }
+  .loop .step strong { color: #fff; font-weight: 600; white-space: nowrap; }
+  .loop .step span { opacity: 0.6; }
+  .loop .arrow { font-size: 1.5rem; opacity: 0.2; text-align: center; }
+  .agent-svg { margin-top: 1.5rem; }
+  .collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; max-width: 800px; max-height: 65vh; }
+  .collage img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; opacity: 0.85; }
+  .collage .wide { grid-column: span 2; }
+  .collage img { cursor: pointer; transition: opacity 0.2s; }
+  .collage img:hover { opacity: 1; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 100; justify-content: center; align-items: center; cursor: pointer; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 6px; }
+  .nav { position: fixed; bottom: 2rem; right: 2rem; font-size: 0.9rem; opacity: 0.3; }
+</style>
+</head>
+<body>
+
+<div class="slide active" id="slide-1">
+  <img src="images/Screenshot 2026-02-19 at 20.32.29.png" alt="">
+  <h1>Agentic AI and the (very) brief history of LLMs</h1>
+</div>
+
+<div class="slide" id="slide-1b">
+  <h1>Few weeks ago...</h1>
+  <div class="collage">
+    <img src="images/firstSlide/Screenshot 2026-02-19 at 22.11.02.png" alt="ClawdBot tweet">
+    <img src="images/firstSlide/Screenshot 2026-02-19 at 22.09.08.png" alt="AI shitpost">
+    <img class="wide" src="images/firstSlide/Screenshot 2026-02-19 at 22.09.38.png" alt="Moltbook">
+  </div>
+</div>
+
+<div class="slide" id="slide-2">
+  <h1>Until ChatGPT: Giant Auto-Complete Machine</h1>
+  <p class="example">The fastest land animal is <strong>the cheetah.</strong></p>
+  <p class="example">The first person to walk on the moon was <strong>Neil Armstrong.</strong></p>
+  <p class="example">You miss 100% of the shots <strong>you don't take.</strong></p>
+</div>
+
+<div class="slide" id="slide-3">
+  <h1>The problem with this</h1>
+  <p class="example">Trained on nearly all text on the internet &mdash; learned grammar, facts, reasoning patterns</p>
+  <p class="example">But just <strong>mimicking the raw internet text</strong></p>
+  <p class="example">Result: often toxic, unhelpful, or factually wrong</p>
+</div>
+
+<div class="slide" id="slide-4">
+  <h1>The breakthrough: ChatGPT</h1>
+  <div class="rows">
+    <div class="row">
+      <h2>2017 &ndash; 2020</h2>
+      <p>OpenAI and DeepMind start experimenting with human feedback to train models on games and text summarization.</p>
+    </div>
+    <div class="row">
+      <h2>InstructGPT &mdash; early 2022</h2>
+      <p>A smaller model fine-tuned with human feedback outperforms a much larger model trained only on raw text. (human feedback was costly)</p>
+    </div>
+    <div class="row">
+      <h2>ChatGPT &mdash; late 2022</h2>
+      <p>RLHF -> RL from AI Feedback goes mainstream &mdash; learning with human-trained reward model turn the model into a "conversational assistant".</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="slide-5">
+  <h1>Evolution continues: Chain-of-Thought</h1>
+  <p class="subtitle">Turning text generation into a computation problem</p>
+  <table class="compare">
+    <tr>
+      <th>Method</th>
+      <th>Prompt Style</th>
+      <th>AI Internal State</th>
+    </tr>
+    <tr>
+      <td>Standard</td>
+      <td>"Q: A store has 12 apples. It sells 4 in the morning and 3 in the afternoon. How many are left? A: <strong>5.</strong>"</td>
+      <td>The model tries to "recall" the answer 5.</td>
+    </tr>
+    <tr>
+      <td>Chain-of-Thought</td>
+      <td>"Q: A store has 12 apples. It sells 4 in the morning and 3 in the afternoon. How many are left? A: <span class="cot-step">The store started with 12. It sold 4 + 3 = 7. 12 &minus; 7 = 5. The answer is 5.</span>"</td>
+      <td>The model "calculates" the answer using the text it just wrote.</td>
+    </tr>
+  </table>
+  <p class="quote">"Instead of jumping to an answer, the model breaks its response into logical steps &mdash; then uses those steps to predict the next token: the actual answer."</p>
+</div>
+
+<div class="slide" id="slide-6">
+  <h1>Calling Functions</h1>
+  <div class="boxes">
+    <div class="box">
+      <div class="label">Without tools</div>
+      <div class="prompt">"What's the stock price of Tesla right now?"</div>
+      <div class="output">Tesla is currently trading at $242.</div>
+      <div class="note">(pure text guessing)</div>
+    </div>
+    <div class="box">
+      <div class="label">With tool use</div>
+      <div class="prompt">"What's the stock price of Tesla right now?"</div>
+      <code>{ function_call: get_stock_price("TSLA") }</code>
+      <div class="result">$347.12</div>
+    </div>
+  </div>
+  <p class="quote">"When the model appears to be 'thinking deeply', it may actually be calling functions &mdash; fetching data, running commands, or executing code behind the scenes."</p>
+</div>
+
+<div class="slide" id="slide-7">
+  <h1>ReAct (Reason + Act): The Loop</h1>
+  <p class="subtitle">Chain of Thought + Function Calling + Loop</p>
+  <div class="loop">
+    <div class="step"><strong>Thought</strong> <span>"I need to find the bug &mdash; let me look at the error log."</span></div>
+    <div class="arrow">&darr;</div>
+    <div class="step"><strong>Action</strong> <span>Calls <code style="display:inline; color:#6aacff;">read_file("error.log")</code></span></div>
+    <div class="arrow">&darr;</div>
+    <div class="step"><strong>Observation</strong> <span>Sees: "TypeError on line 42 in auth.py"</span></div>
+    <div class="arrow">&darr;</div>
+    <div class="step"><strong>Repeat</strong> <span>"Now I know where the bug is &mdash; let me read that file next."</span></div>
+    <div class="arrow">&circlearrowleft;</div>
+  </div>
+  <p class="quote">"The model doesn't just answer &mdash; it reasons, acts, observes, and adapts. This is what makes an LLM agentic."</p>
+</div>
+
+<div class="slide" id="slide-8">
+  <h1>Agents: The Outer Loop</h1>
+  <svg class="agent-svg" viewBox="0 0 800 420" width="750" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+    <!-- Prompt text + arrow down -->
+    <text x="370" y="30" fill="#fff" font-size="15" opacity="0.5" text-anchor="middle">Prompt: "Build me GTA6, make no mistakes"</text>
+    <line x1="370" y1="38" x2="370" y2="80" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5" marker-end="url(#arrowW)"/>
+
+    <!-- Center box: ReAct loop -->
+    <rect x="270" y="85" width="200" height="130" rx="8" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+    <text x="370" y="120" fill="#fff" font-size="16" font-weight="400" text-anchor="middle">ReAct Loop</text>
+    <text x="370" y="142" fill="#fff" font-size="13" opacity="0.4" text-anchor="middle">(thinking)</text>
+    <!-- Circular arrows -->
+    <path d="M 350 175 a 20 20 0 1 1 40 0" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5" marker-end="url(#arrowW)"/>
+    <path d="M 390 180 a 20 20 0 1 1 -40 0" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5" marker-end="url(#arrowW)"/>
+
+    <!-- Arrows to Memory -->
+    <line x1="475" y1="130" x2="590" y2="130" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5" marker-end="url(#arrowW)"/>
+    <text x="533" y="122" fill="#fff" font-size="12" opacity="0.4" text-anchor="middle">Save context</text>
+    <line x1="590" y1="170" x2="475" y2="170" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5" marker-end="url(#arrowW)"/>
+    <text x="533" y="190" fill="#fff" font-size="12" opacity="0.4" text-anchor="middle">Retrieve context</text>
+
+    <!-- Memory box -->
+    <rect x="595" y="100" width="150" height="100" rx="8" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+    <text x="670" y="145" fill="#fff" font-size="16" font-weight="400" text-anchor="middle">Memory</text>
+    <text x="670" y="168" fill="#fff" font-size="13" opacity="0.4" text-anchor="middle">"Scratch Pad"</text>
+
+    <!-- Arrow down from center box -->
+    <line x1="370" y1="220" x2="370" y2="360" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5" marker-end="url(#arrowW)"/>
+
+    <!-- Bottom text -->
+    <text x="370" y="385" fill="#fff" font-size="15" opacity="0.5" text-anchor="middle">Is GTA6 built yet?</text>
+
+    <!-- Outer loop: big curved arrow from bottom-left back to top -->
+    <path d="M 350 370 C 100 370, 60 150, 60 100 C 60 50, 100 30, 270 80"
+          fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5" marker-end="url(#arrowW)"/>
+
+    <!-- Outer loop label -->
+    <text x="20" y="230" fill="#fff" font-size="13" opacity="0.35">
+      <tspan x="12" dy="0">Outer loop:</tspan>
+      <tspan x="12" dy="18">Keep feeding it</tspan>
+      <tspan x="12" dy="18">more context +</tspan>
+      <tspan x="12" dy="18">next actions</tspan>
+    </text>
+
+    <!-- Arrow marker -->
+    <defs>
+      <marker id="arrowW" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M 0 0 L 8 4 L 0 8 Z" fill="rgba(255,255,255,0.4)"/>
+      </marker>
+    </defs>
+  </svg>
+</div>
+
+<div class="slide" id="slide-10">
+  <img src="images/its sus.jpeg" alt="its sus" style="max-height: 35vh;">
+  <p class="example">&bull; Moltbook was a <strong>hoax</strong></p>
+  <p class="example">&bull; Malicious skills &amp; prompt injections</p>
+  <p class="example">&bull; "Everything is a <strong>wrapper</strong>"</p>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<div class="nav"><span id="counter"></span></div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function show(i) {
+    slides[current].classList.remove('active');
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+
+  document.querySelectorAll('.collage img').forEach(img => {
+    img.addEventListener('click', e => {
+      e.stopPropagation();
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+  });
+
+  show(0);
+</script>
+
+</body>
+</html>
